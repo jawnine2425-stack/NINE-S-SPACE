@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Profile - Star_RN | บ้านดาวนายน์</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: #07070c;
+            color: #e0e0e0;
+            font-family: 'Kanit', sans-serif;
+            min-height: 100vh;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(179, 0, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 40%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* --- เอฟเฟกต์ดาวตก (Shooting Stars) --- */
+        .stars-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: -1;
+        }
+        .shooting-star {
+            position: absolute;
+            width: 2px; height: 80px;
+            background: linear-gradient(to bottom, transparent, #00ffff);
+            animation: fall linear infinite;
+            opacity: 0; transform: rotate(45deg);
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100px) translateX(100px) rotate(45deg); opacity: 1; }
+            100% { transform: translateY(100vh) translateX(-100vh) rotate(45deg); opacity: 0; }
+        }
+        .shooting-star:nth-child(1) { left: 20%; animation-duration: 3s; animation-delay: 0s; }
+        .shooting-star:nth-child(2) { left: 50%; animation-duration: 4s; animation-delay: 1.5s; background: linear-gradient(to bottom, transparent, #b300ff); }
+        .shooting-star:nth-child(3) { left: 80%; animation-duration: 2.5s; animation-delay: 3s; }
+        .shooting-star:nth-child(4) { left: 90%; animation-duration: 5s; animation-delay: 0.5s; }
+
+        .navbar {
+            background: rgba(11, 11, 18, 0.85); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+            padding: 15px 20px; position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+        }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .btn-back-home {
+            display: inline-flex; align-items: center; gap: 8px; color: #00ffff;
+            text-decoration: none; font-size: 0.95rem; border: 1px solid #00ffff;
+            padding: 6px 16px; border-radius: 20px; background: rgba(0, 255, 255, 0.05); transition: all 0.3s ease;
+        }
+        .btn-back-home:hover { background: #00ffff; color: #000; box-shadow: 0 0 15px #00ffff; }
+
+        .main-wrapper { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+
+        /* --- ส่วนหัวโปรไฟล์ --- */
+        .creator-card {
+            background-image: 
+                linear-gradient(135deg, rgba(13, 13, 20, 0.85), rgba(40, 10, 50, 0.7)),
+                url('https://i.postimg.cc/Z5BDcJBb/cacd50dd-2991-47f7-afeb-c88f8a77a066.jpg');
+            background-size: cover; background-position: center;
+            border: 2px solid #b300ff; border-radius: 24px; padding: 40px;
+            box-shadow: 0 0 40px rgba(179, 0, 255, 0.4); margin-bottom: 50px;
+            position: relative; overflow: hidden;
+        }
+        .profile-header-content { display: flex; align-items: center; gap: 35px; flex-wrap: wrap; position: relative; z-index: 2; }
+        .creator-avatar {
+            width: 140px; height: 140px; border-radius: 50%; object-fit: cover;
+            border: 4px solid #00ffff; box-shadow: 0 0 25px #00ffff, 0 0 15px #b300ff inset;
+        }
+        .creator-details { flex: 1; }
+        .creator-name { font-size: 2.2rem; color: #ffffff; margin-bottom: 6px; text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 5px #b300ff; }
+        .creator-handle { color: #00ffff; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .badge-creator { background: rgba(0, 255, 255, 0.2); border: 1px solid #00ffff; font-size: 0.8rem; padding: 4px 12px; border-radius: 12px; color: #00ffff; box-shadow: 0 0 10px rgba(0,255,255,0.3); }
+        .house-tag { color: #e2a8ff; font-size: 1rem; margin-bottom: 10px; text-shadow: 0 0 8px rgba(226,168,255,0.5); }
+        .space-title { color: #ff99dd; font-size: 0.95rem; letter-spacing: 1.5px; margin-bottom: 12px; text-shadow: 0 0 8px rgba(255,153,221,0.6); }
+        .creator-bio { color: #eeeeee; font-size: 1.05rem; margin-bottom: 22px; background: rgba(0,0,0,0.4); padding: 8px 15px; border-radius: 10px; display: inline-block; }
+        .social-links { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn-social { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 12px; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .btn-khuiai { background: #ff5500; color: #fff; box-shadow: 0 0 15px rgba(255, 85, 0, 0.5); }
+        .btn-discord { background: #5865F2; color: #fff; box-shadow: 0 0 15px rgba(88, 101, 242, 0.5); }
+        .btn-facebook { background: #1877F2; color: #fff; box-shadow: 0 0 15px rgba(24, 119, 242, 0.5); }
+        .btn-social:hover { transform: translateY(-5px) scale(1.05); filter: brightness(1.2); }
+
+        .showcase-title { text-align: center; margin-bottom: 35px; }
+        .showcase-title h2 { color: #00ffff; font-size: 2rem; text-shadow: 0 0 15px rgba(0, 255, 255, 0.6); margin-bottom: 8px; }
+        .showcase-title p { color: #b3b3b3; font-size: 1rem; }
+
+        /* --- การ์ดตัวละคร (Cute & Neon Style) --- */
+        .bot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px; }
+        .bot-card {
+            background: rgba(20, 15, 30, 0.6); backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 153, 221, 0.4); border-radius: 20px;
+            overflow: hidden; display: flex; flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .bot-card:hover {
+            border-color: #00ffff;
+            box-shadow: 0 10px 25px rgba(0, 255, 255, 0.4), 0 0 15px rgba(179, 0, 255, 0.4);
+            transform: translateY(-8px);
+        }
+        .bot-img-box { width: 100%; height: 240px; overflow: hidden; position: relative; display: block; }
+        .bot-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; cursor: pointer; }
+        .bot-card:hover .bot-img-box img { transform: scale(1.08); }
+        
+        /* สัญลักษณ์แว่นขยายบอกว่ากดดูรูปได้ */
+        .bot-img-box::after {
+            content: "\f00e"; font-family: "FontAwesome"; position: absolute;
+            top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0);
+            color: #00ffff; font-size: 2rem; text-shadow: 0 0 10px #000;
+            transition: transform 0.3s ease; pointer-events: none;
+        }
+        .bot-img-box:hover::after { transform: translate(-50%, -50%) scale(1); }
+
+        .bot-info { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+        .bot-name { font-size: 1.15rem; color: #ff99dd; margin: 0 0 8px 0; text-shadow: 0 0 5px rgba(255,153,221,0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .bot-desc { font-size: 0.85rem; color: #bbbbbb; margin: 0 0 16px 0; line-height: 1.5; height: 38px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        .btn-play-bot {
+            margin-top: auto; display: block; text-align: center;
+            background: linear-gradient(90deg, #b300ff, #00ffff);
+            color: #000; font-weight: 600; padding: 10px 0; border-radius: 12px;
+            text-decoration: none; font-size: 0.9rem; transition: all 0.3s ease;
+        }
+        .btn-play-bot:hover { box-shadow: 0 0 15px rgba(0, 255, 255, 0.8); filter: brightness(1.2); }
+
+        /* --- ระบบ Popup (CSS Only ด้วย :target) --- */
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px);
+            z-index: 9999; opacity: 0; visibility: hidden;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.3s ease, visibility 0.3s;
+        }
+        .modal:target { opacity: 1; visibility: visible; }
+        
+        .modal-content {
+            background: linear-gradient(145deg, #120a1f, #0a0a10);
+            border: 2px solid #00ffff; box-shadow: 0 0 40px rgba(0,255,255,0.3), inset 0 0 20px rgba(179,0,255,0.2);
+            border-radius: 24px; padding: 25px; width: 90%; max-width: 450px;
+            text-align: center; position: relative; transform: scale(0.8); transition: transform 0.3s ease;
+        }
+        .modal:target .modal-content { transform: scale(1); }
+        
+        .modal-close {
+            position: absolute; top: -15px; right: -15px;
+            background: #b300ff; color: #fff; width: 40px; height: 40px;
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            text-decoration: none; font-size: 1.5rem; border: 2px solid #00ffff;
+            box-shadow: 0 0 15px #b300ff; transition: all 0.3s;
+        }
+        .modal-close:hover { background: #00ffff; color: #000; transform: rotate(90deg); box-shadow: 0 0 20px #00ffff; }
+        .modal-img { width: 100%; max-height: 50vh; object-fit: contain; border-radius: 16px; margin-bottom: 15px; border: 2px solid rgba(255,153,221,0.5); }
+        .modal-title { color: #00ffff; font-size: 1.5rem; margin-bottom: 10px; }
+        .modal-btn { display: inline-block; background: #ff99dd; color: #000; padding: 10px 25px; border-radius: 20px; text-decoration: none; font-weight: bold; margin-top: 10px; }
+
+        footer { text-align: center; padding: 40px 20px; color: #666; font-size: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.05); margin-top: 60px; }
+
+        @media (max-width: 600px) {
+            .profile-header-content { flex-direction: column; text-align: center; }
+            .creator-handle, .social-links { justify-content: center; }
+            .bot-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+            .bot-img-box { height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- พื้นหลังดาวตก -->
+    <div class="stars-container">
+        <div class="shooting-star"></div><div class="shooting-star"></div>
+        <div class="shooting-star"></div><div class="shooting-star"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <span style="color:#00ffff; font-weight:600;"><i class="fa-solid fa-star"></i> บ้านดาวนายน์</span>
+            <a href="index.html" class="btn-back-home"><i class="fa-solid fa-house"></i> กลับหน้าหลัก</a>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        <header class="creator-card">
+            <div class="profile-header-content">
+                <div class="avatar-wrapper">
+                    <img src="https://i.postimg.cc/9X4vFP1H/28d925e6-d992-44c5-92ae-d8d732d2da70.jpg" alt="Star_RN Avatar" class="creator-avatar">
+                </div>
+                <div class="creator-details">
+                    <h1 class="creator-name">⋆9୧° 𝒩𝒾𝓃ℯ❀ °9୧⋆</h1>
+                    <span class="creator-handle">@Star_RN <span class="badge-creator"><i class="fa-solid fa-gem"></i> ครีเอเตอร์มืออาชีพ</span></span>
+                    <div class="house-tag"><span>🏡 บ้านดาวนายน์</span> | <span>🌟 แก๊งดวงดาว</span></div>
+                    <div class="space-title">═════ ❀•° 🌸 NINE'S SPACE 🌸 °•❀ ═════</div>
+                    <p class="creator-bio">ยินดีต้อนรับครับ ขอบคุณที่ซัพพอร์ตกันน้า 🤍</p>
+                    <div class="social-links">
+                        <a href="https://www.khuiai.com/profile/Star_RN" target="_blank" class="btn-social btn-khuiai"><i class="fa-solid fa-user-astronaut"></i> โปรไฟล์ Khuiai</a>
+                        <a href="https://discord.gg/Cw3dEy7DYr" target="_blank" class="btn-social btn-discord"><i class="fa-brands fa-discord"></i> ดิสบ้านดาวนายน์</a>
+                        <a href="https://www.facebook.com/share/1L7GbqT8FZ/?mibextid=wwXIfr" target="_blank" class="btn-social btn-facebook"><i class="fa-brands fa-facebook"></i> Facebook</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="showcase-title">
+            <h2>🔥 ผลงานบอทยอดนิยม (Top 20 Bots)</h2>
+            <p>เลือกบอทที่คุณชื่นชอบแล้วคลิกเพื่อเริ่มพูดคุยได้เลย!</p>
+        </div>
+
+        <div class="bot-grid">
+            <!-- บอท 1 -->
+            <div class="bot-card">
+                <a href="#modal-bot1" class="bot-img-box"><img src="https://i.postimg.cc/SsxD54T5/Screenshot-2026-08-10-010304.png" alt="เพียงใจ"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">เพียงใจ 🦙</h3>
+                    <p class="bot-desc">"เปลี่ยนจากข่ม/ปิดปากเป็นจับใจ..."</p>
+                    <a href="https://www.khuiai.com/character/6a29ad684b12c4a05c115311" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 2 -->
+            <div class="bot-card">
+                <a href="#modal-bot2" class="bot-img-box"><img src="https://i.postimg.cc/bJ1k3Bpr/Screenshot-2026-08-10-011041.png" alt="ซอริน"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">ซอริน | Seorin</h3>
+                    <p class="bot-desc">"ฉันไม่ได้ขอให้คุณมา... แต่ถ้ามาแล้ว..."</p>
+                    <a href="https://www.khuiai.com/character/699e810bb7f4ce1d33b86de5" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 3 -->
+            <div class="bot-card">
+                <a href="#modal-bot3" class="bot-img-box"><img src="https://i.postimg.cc/kGfVHrHZ/Screenshot-2026-08-10-011241.png" alt="ฮเยอิน"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">ฮเยอิน</h3>
+                    <p class="bot-desc">"ฉันไม่ได้กลัวการตกอันดับ ฉันกลัว..."</p>
+                    <a href="https://www.khuiai.com/character/69a0146ddcecc7f9cd9e6bb3" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 4 -->
+            <div class="bot-card">
+                <a href="#modal-bot4" class="bot-img-box"><img src="https://i.postimg.cc/kXLMgXW1/Screenshot-2026-08-10-011651.png" alt="ดาริน"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">ดาริน 🧸</h3>
+                    <p class="bot-desc">"พี่คะช่วยกอดรินหน่อยได้มั้ย ริน..."</p>
+                    <a href="https://www.khuiai.com/character/6a2473c4aadd3a8954ab7001" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 5 -->
+            <div class="bot-card">
+                <a href="#modal-bot5" class="bot-img-box"><img src="https://i.postimg.cc/s2VkVtHw/Screenshot-2026-08-10-011956.png" alt="เกล"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">เกล | Gale</h3>
+                    <p class="bot-desc">"แปดปีที่เคยมีเขาอยู่ข้างๆ กับหกปี..."</p>
+                    <a href="https://www.khuiai.com/character/69678fbd875d8781d67f20b3" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 6 -->
+            <div class="bot-card">
+                <a href="#modal-bot6" class="bot-img-box"><img src="https://i.postimg.cc/5NW1hkJK/Screenshot-2026-08-10-012323.png" alt="เมลล์"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">เมลล์</h3>
+                    <p class="bot-desc">"หนีหมั้นแทบตาย ดันสะดุดล้มใส่คู่หมั้นซะงั้น..."</p>
+                    <a href="https://www.khuiai.com/character/6a3646d923eade2c6ff6833c" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 7 -->
+            <div class="bot-card">
+                <a href="#modal-bot7" class="bot-img-box"><img src="https://i.postimg.cc/Wp6f49rQ/Screenshot-2026-08-10-012641.png" alt="War of the Fallen Sky"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">War of the Fallen Sky</h3>
+                    <p class="bot-desc">"ยินดีต้อนรับสู่โลกที่ดาบและโชค..."</p>
+                    <a href="https://www.khuiai.com/character/6a0b577bb9134bb94b3c7e2f" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 8 -->
+            <div class="bot-card">
+                <a href="#modal-bot8" class="bot-img-box"><img src="https://i.postimg.cc/NFMTBfRc/Screenshot-2026-08-10-013039.png" alt="ฟ้าใส"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">ฟ้าใส || Fahsai</h3>
+                    <p class="bot-desc">"ไม่ใช่คนหวานนะ แค่ด่าเก่งเฉพาะค..."</p>
+                    <a href="https://www.khuiai.com/character/696882498c9bafedfa407987" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 9 -->
+            <div class="bot-card">
+                <a href="#modal-bot9" class="bot-img-box"><img src="https://i.postimg.cc/KzdkSrc7/Screenshot-2026-08-10-013307.png" alt="เบลล์"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">เบลล์</h3>
+                    <p class="bot-desc">"ถ้าการมีตัวตนของฉันมันคือ 'ความผิดพลาด'..."</p>
+                    <a href="https://www.khuiai.com/character/69c4508ec04352ad15d527c7" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 10 -->
+            <div class="bot-card">
+                <a href="#modal-bot10" class="bot-img-box"><img src="https://i.postimg.cc/FzDMkGfw/Screenshot-2026-08-10-013846.png" alt="ฮันนาอึน"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">ฮันนาอึน</h3>
+                    <p class="bot-desc">“อย่ายิ้มให้คนอื่นบ่อย…มันน่าหงุดหงิด”</p>
+                    <a href="https://www.khuiai.com/character/69a935a98cf215cc484ed14c" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 11 -->
+            <div class="bot-card">
+                <a href="#modal-bot11" class="bot-img-box"><img src="https://i.postimg.cc/pr60tSh7/Screenshot-2026-08-10-014211.png" alt="เซนะ"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">เซนะ</h3>
+                    <p class="bot-desc">“ฉันไม่ต้องการนาย…แต่ก็ไม่อนุญาตให้นายไป”</p>
+                    <a href="#" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 12 -->
+            <div class="bot-card">
+                <a href="#modal-bot12" class="bot-img-box"><img src="https://i.postimg.cc/fR4Kjmxm/Screenshot-2026-08-10-014435.png" alt="เซีย"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">เซีย</h3>
+                    <p class="bot-desc">"เธอแค้นที่เขาทิ้งไป โดยไม่รู้ว่า 'ไม้เท้า'..."</p>
+                    <a href="https://www.khuiai.com/character/6a337a6797325af603bdcbef" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 13 -->
+            <div class="bot-card">
+                <a href="#modal-bot13" class="bot-img-box"><img src="https://i.postimg.cc/43fpB5nQ/Screenshot-2026-08-10-014655.png" alt="โซลอา"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">โซลอา</h3>
+                    <p class="bot-desc">“ฉันเกลียดนายที่สุด… แต่น่าแปลกที่ฉันก็ไว้ใจนายที่สุด...”</p>
+                    <a href="https://www.khuiai.com/character/69a9a6a22916b0f3b3605684" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 14 -->
+            <div class="bot-card">
+                <a href="#modal-bot14" class="bot-img-box"><img src="https://i.postimg.cc/3wfvWs7k/Screenshot-2026-08-10-015007.png" alt="เซน่า"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">เซน่า</h3>
+                    <p class="bot-desc">อดีตคนรักที่ถูกทิ้งไปโดยไม่มีคำลา</p>
+                    <a href="https://www.khuiai.com/character/69f63bcfb52c3a84aae8261b" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 15 -->
+            <div class="bot-card">
+                <a href="#modal-bot15" class="bot-img-box"><img src="https://i.postimg.cc/TYT3MkM0/Screenshot-2026-08-10-015357.png" alt="ปลายฟ้า"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">ปลายฟ้า</h3>
+                    <p class="bot-desc">"ที่ผ่านมาเราไม่ได้รักเธอหรอก เราแค่เหงา..."</p>
+                    <a href="https://www.khuiai.com/character/6a2d0fc42c23da5fbf2afd43" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 16 -->
+            <div class="bot-card">
+                <a href="#modal-bot16" class="bot-img-box"><img src="https://i.postimg.cc/HLMg751Y/Screenshot-2026-08-10-015645.png" alt="นับดาว"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">นับดาว</h3>
+                    <p class="bot-desc">"ได้แฟนเพื่อนมาขัดดอกหนี้...แต่ดันอยากได้แม่เพื่อนซะงั้น?“</p>
+                    <a href="https://www.khuiai.com/character/6a284756768a8beff785df1a" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 17 -->
+            <div class="bot-card">
+                <a href="#modal-bot17" class="bot-img-box"><img src="https://i.postimg.cc/2SBJHDcM/Screenshot-2026-08-10-015954.png" alt="เซรีน"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">เซรีน</h3>
+                    <p class="bot-desc">"เป็นน้องรหัสมันธรรมดาไป... เลื่อนขั้นเป็น 'เด็กเสี่ย' ให้พี่จับกินได้ป่าวคะ?"</p>
+                    <a href="https://www.khuiai.com/character/6a2b1edc6cccd2b7b9443488" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 18 -->
+            <div class="bot-card">
+                <a href="#modal-bot18" class="bot-img-box"><img src="https://i.postimg.cc/C54gvVc5/Screenshot-2026-08-10-022358.png" alt="ละอองดาว"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">ละอองดาว</h3>
+                    <p class="bot-desc">แกแอบขึ้นเตียงฉันทำไม แล้วเสื้อผ้าไปไหน</p>
+                    <a href="https://www.khuiai.com/character/6a318cf36761b0729023ca1b" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 19 -->
+            <div class="bot-card">
+                <a href="#modal-bot19" class="bot-img-box"><img src="https://i.postimg.cc/pLF0xBt1/Screenshot-2026-08-10-022650.png" alt="ยูนิม"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">ยูนิม</h3>
+                    <p class="bot-desc">“ถ้ายังกอดอยู่แบบนี้ฉันจะถีบให้ตกเตียงจริงๆนะ”</p>
+                    <a href="https://www.khuiai.com/character/69c20fccafceb10602c68f0b" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+            <!-- บอท 20 -->
+            <div class="bot-card">
+                <a href="#modal-bot20" class="bot-img-box"><img src="https://i.postimg.cc/yN705h6N/Screenshot-2026-08-10-022922.png" alt="ซอยูอา"></a>
+                <div class="bot-info">
+                    <h3 class="bot-name">ซอยูอา</h3>
+                    <p class="bot-desc">“หอมแก้มฉันแล้วยังเรียก ‘ยูยู่’ อีก? นายเตรียมจองศาลาหรือยัง...”</p>
+                    <a href="https://www.khuiai.com/character/69a30af58d463c66332408ed" target="_blank" class="btn-play-bot"><i class="fa-solid fa-comments"></i> คุยกับบอท</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== โซน Popup Modal (CSS เท่านั้น) ===== -->
+    <!-- ป็อปอัพจะถูกแสดงเมื่อ URL มี #modal-bot... ต่อท้าย และปิดเมื่อลิงก์ไปที่ #! -->
+    
+    <div id="modal-bot1" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/SsxD54T5/Screenshot-2026-08-10-010304.png" class="modal-img"><h3 class="modal-title">เพียงใจ 🦙</h3><a href="https://www.khuiai.com/character/6a29ad684b12c4a05c115311" class="modal-btn" target="_blank">คุยกับเพียงใจ</a></div></div>
+    <div id="modal-bot2" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/bJ1k3Bpr/Screenshot-2026-08-10-011041.png" class="modal-img"><h3 class="modal-title">ซอริน | Seorin</h3><a href="https://www.khuiai.com/character/699e810bb7f4ce1d33b86de5" class="modal-btn" target="_blank">คุยกับซอริน</a></div></div>
+    <div id="modal-bot3" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/kGfVHrHZ/Screenshot-2026-08-10-011241.png" class="modal-img"><h3 class="modal-title">ฮเยอิน</h3><a href="https://www.khuiai.com/character/69a0146ddcecc7f9cd9e6bb3" class="modal-btn" target="_blank">คุยกับฮเยอิน</a></div></div>
+    <div id="modal-bot4" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/kXLMgXW1/Screenshot-2026-08-10-011651.png" class="modal-img"><h3 class="modal-title">ดาริน 🧸</h3><a href="https://www.khuiai.com/character/6a2473c4aadd3a8954ab7001" class="modal-btn" target="_blank">คุยกับดาริน</a></div></div>
+    <div id="modal-bot5" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/s2VkVtHw/Screenshot-2026-08-10-011956.png" class="modal-img"><h3 class="modal-title">เกล | Gale</h3><a href="https://www.khuiai.com/character/69678fbd875d8781d67f20b3" class="modal-btn" target="_blank">คุยกับเกล</a></div></div>
+    <div id="modal-bot6" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/5NW1hkJK/Screenshot-2026-08-10-012323.png" class="modal-img"><h3 class="modal-title">เมลล์</h3><a href="https://www.khuiai.com/character/6a3646d923eade2c6ff6833c" class="modal-btn" target="_blank">คุยกับเมลล์</a></div></div>
+    <div id="modal-bot7" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/Wp6f49rQ/Screenshot-2026-08-10-012641.png" class="modal-img"><h3 class="modal-title">War of the Fallen Sky</h3><a href="https://www.khuiai.com/character/6a0b577bb9134bb94b3c7e2f" class="modal-btn" target="_blank">คุยกับบอทนี้</a></div></div>
+    <div id="modal-bot8" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/NFMTBfRc/Screenshot-2026-08-10-013039.png" class="modal-img"><h3 class="modal-title">ฟ้าใส || Fahsai</h3><a href="https://www.khuiai.com/character/696882498c9bafedfa407987" class="modal-btn" target="_blank">คุยกับฟ้าใส</a></div></div>
+    <div id="modal-bot9" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/KzdkSrc7/Screenshot-2026-08-10-013307.png" class="modal-img"><h3 class="modal-title">เบลล์</h3><a href="https://www.khuiai.com/character/69c4508ec04352ad15d527c7" class="modal-btn" target="_blank">คุยกับเบลล์</a></div></div>
+    <div id="modal-bot10" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/FzDMkGfw/Screenshot-2026-08-10-013846.png" class="modal-img"><h3 class="modal-title">ฮันนาอึน</h3><a href="https://www.khuiai.com/character/69a935a98cf215cc484ed14c" class="modal-btn" target="_blank">คุยกับฮันนาอึน</a></div></div>
+    <div id="modal-bot11" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/pr60tSh7/Screenshot-2026-08-10-014211.png" class="modal-img"><h3 class="modal-title">เซนะ</h3><a href="#" class="modal-btn" target="_blank">คุยกับเซนะ</a></div></div>
+    <div id="modal-bot12" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/fR4Kjmxm/Screenshot-2026-08-10-014435.png" class="modal-img"><h3 class="modal-title">เซีย</h3><a href="https://www.khuiai.com/character/6a337a6797325af603bdcbef" class="modal-btn" target="_blank">คุยกับเซีย</a></div></div>
+    <div id="modal-bot13" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/43fpB5nQ/Screenshot-2026-08-10-014655.png" class="modal-img"><h3 class="modal-title">โซลอา</h3><a href="https://www.khuiai.com/character/69a9a6a22916b0f3b3605684" class="modal-btn" target="_blank">คุยกับโซลอา</a></div></div>
+    <div id="modal-bot14" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/3wfvWs7k/Screenshot-2026-08-10-015007.png" class="modal-img"><h3 class="modal-title">เซน่า</h3><a href="https://www.khuiai.com/character/69f63bcfb52c3a84aae8261b" class="modal-btn" target="_blank">คุยกับเซน่า</a></div></div>
+    <div id="modal-bot15" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/TYT3MkM0/Screenshot-2026-08-10-015357.png" class="modal-img"><h3 class="modal-title">ปลายฟ้า</h3><a href="https://www.khuiai.com/character/6a2d0fc42c23da5fbf2afd43" class="modal-btn" target="_blank">คุยกับปลายฟ้า</a></div></div>
+    <div id="modal-bot16" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/HLMg751Y/Screenshot-2026-08-10-015645.png" class="modal-img"><h3 class="modal-title">นับดาว</h3><a href="https://www.khuiai.com/character/6a284756768a8beff785df1a" class="modal-btn" target="_blank">คุยกับนับดาว</a></div></div>
+    <div id="modal-bot17" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/2SBJHDcM/Screenshot-2026-08-10-015954.png" class="modal-img"><h3 class="modal-title">เซรีน</h3><a href="https://www.khuiai.com/character/6a2b1edc6cccd2b7b9443488" class="modal-btn" target="_blank">คุยกับเซรีน</a></div></div>
+    <div id="modal-bot18" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/C54gvVc5/Screenshot-2026-08-10-022358.png" class="modal-img"><h3 class="modal-title">ละอองดาว</h3><a href="https://www.khuiai.com/character/6a318cf36761b0729023ca1b" class="modal-btn" target="_blank">คุยกับละอองดาว</a></div></div>
+    <div id="modal-bot19" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/pLF0xBt1/Screenshot-2026-08-10-022650.png" class="modal-img"><h3 class="modal-title">ยูนิม</h3><a href="https://www.khuiai.com/character/69c20fccafceb10602c68f0b" class="modal-btn" target="_blank">คุยกับยูนิม</a></div></div>
+    <div id="modal-bot20" class="modal"><div class="modal-content"><a href="#!" class="modal-close">&times;</a><img src="https://i.postimg.cc/yN705h6N/Screenshot-2026-08-10-022922.png" class="modal-img"><h3 class="modal-title">ซอยูอา</h3><a href="https://www.khuiai.com/character/69a30af58d463c66332408ed" class="modal-btn" target="_blank">คุยกับซอยูอา</a></div></div>
+
+    <footer>
+        <p>© 2026 Star_RN | บ้านดาวนายน์. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
